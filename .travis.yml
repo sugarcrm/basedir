@@ -7,6 +7,7 @@ env:
   - PHPVER="7.4.2"
   - PHPVER="8.0.0"
   - PHPVER="8.4.1"
+  - PHPVER="8.6.0"
 
 # This replaces the travis supplied phpbuild which defaults to ZTS enabled
 # builds.  Since we are replacing using the same config, we don't have to add
