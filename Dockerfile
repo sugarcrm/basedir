@@ -30,7 +30,7 @@ COPY php_basedir.h ${PHP_BUILD_DIR}/basedir/
 COPY tests ${PHP_BUILD_DIR}/basedir/tests/
 RUN cd ${PHP_BUILD_DIR}/basedir && \
     phpize && \
-    ./configure && \
+    ./configure CFLAGS="-g -O2 -Werror=implicit-function-declaration" && \
     make && \
     make install && \
     make test && \
