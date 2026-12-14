@@ -281,7 +281,7 @@ PHP_MINFO_FUNCTION(basedir)
 	php_info_print_table_row(2, "Version", PHP_BASEDIR_VERSION);
 	php_info_print_table_row(2, "Author", "SugarCRM Inc.");
 	php_info_print_table_colspan_header(2, "Request Details");
-	php_info_print_table_row(2, "open_basedir", INI_STR("open_basedir"));
+	php_info_print_table_row(2, "open_basedir", zend_ini_string("open_basedir", sizeof("open_basedir") - 1, 0));
 	php_info_print_table_end();
 
 	DISPLAY_INI_ENTRIES();

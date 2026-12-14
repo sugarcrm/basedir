@@ -9,10 +9,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.2', '8.3', '8.4', '8.5', '8.6']
+
+    name: PHP ${{ matrix.php-version }}
 
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build and test PHP extension
+      - name: Build and test PHP extension (PHP ${{ matrix.php-version }})
         run: |
-          docker build -t php-basedir-extension . --progress=plain
+          docker build -t php-basedir-extension-${{ matrix.php-version }} . --progress=plain \
+            --build-arg PHP_VERSION=${{ matrix.php-version }}
